@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>#31 Contact Form — Beginner</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f5;color:#20303c}
-header{background:#fff;border-bottom:4px solid #0e7c86;padding:18px 5%;display:flex;gap:14px;align-items:center}
-header h1{margin:0;font-size:24px}.tag{background:#0e7c86;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-main{max-width:1060px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
-.panel{background:#fff;border-radius:14px;padding:26px;box-shadow:0 4px 18px rgba(20,40,60,.08)}
-label{display:block;font-weight:bold;margin:16px 0 6px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #b9c6cf;border-radius:8px;font-size:16px;font-family:Arial}
-input:focus,select:focus,textarea:focus{outline:2px solid #0e7c86;border-color:#0e7c86}
-.err{color:#b3261e;font-size:13px;min-height:17px;margin-top:4px}.count{text-align:right;font-size:13px;color:#687}
-button{background:#0e7c86;color:#fff;border:0;padding:13px 24px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}button:hover{background:#0a626a}
-.ghost{background:#e3ebef;color:#20303c;padding:7px 12px;font-size:13px}
-.success{display:none;background:#e2f4e5;border:1px solid #57a773;padding:16px;border-radius:10px;margin-bottom:16px}
-.item{border:1px solid #dbe4ea;border-radius:10px;padding:14px;margin:12px 0}.item small{color:#687}.item p{white-space:pre-wrap;word-break:break-word}
-.badge{background:#ffe8b3;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold}
-footer{text-align:center;padding:26px;color:#687}
-@media(max-width:800px){main{grid-template-columns:1fr}}
-</style></head><body>
+<link rel="stylesheet" href="style.css"></head><body>
 <header><svg width="44" height="44" viewBox="0 0 48 48" aria-label="Envelope logo"><rect x="4" y="10" width="40" height="28" rx="4" fill="#0e7c86"/><path d="M6 13l18 14L42 13" stroke="#fff" stroke-width="3" fill="none"/></svg>
 <div><h1>#31 Contact Form</h1><small>Send a message — saved locally in your browser</small></div><span class="tag">Beginner</span></header>
 <main>
@@ -36,32 +20,5 @@ footer{text-align:center;padding:26px;color:#687}
 <p><small>Stored only in this browser via localStorage. Nothing is sent to a server.</small></p>
 <div id="list"></div></section>
 </main><footer>Built by MITHAIGHAR TOUFIQ</footer>
-<script>
-var KEY='contact_submissions_v1';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
-function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var msg=document.getElementById('message');
-msg.addEventListener('input',function(){document.getElementById('count').textContent=msg.value.length});
-function setErr(id,t){document.getElementById('e-'+id).textContent=t||''}
-function render(){var a=load(),list=document.getElementById('list');
-document.getElementById('total').textContent='('+a.length+')';
-if(!a.length){list.innerHTML='<p>No submissions yet. Send the form and it will appear here.</p>';return;}
-list.innerHTML=a.map(function(s,i){return '<div class="item"><b>'+esc(s.name)+'</b> <span class="badge">'+esc(s.subject)+'</span><br><small>'+esc(s.email)+(s.phone?' · '+esc(s.phone):'')+' · '+esc(s.date)+'</small><p>'+esc(s.message)+'</p><button class="ghost" data-del="'+i+'">Delete</button></div>'}).join('');
-list.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var arr=load();arr.splice(+b.getAttribute('data-del'),1);save(arr);render();}});}
-document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
-var name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),
-phone=document.getElementById('phone').value.trim(),subject=document.getElementById('subject').value,message=msg.value.trim(),ok=true;
-setErr('name',name.length>=2?'':'Please enter your name (at least 2 characters).');if(name.length<2)ok=false;
-var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);setErr('email',emailOk?'':'Enter a valid email address.');if(!emailOk)ok=false;
-var phoneOk=!phone||/^[+0-9][0-9\s-]{6,17}$/.test(phone);setErr('phone',phoneOk?'':'Enter a valid phone number or leave it blank.');if(!phoneOk)ok=false;
-setErr('subject',subject?'':'Please choose a subject category.');if(!subject)ok=false;
-setErr('message',message.length>=10?'':'Message must be at least 10 characters.');if(message.length<10)ok=false;
-if(!ok){document.getElementById('success').style.display='none';return;}
-var a=load();a.unshift({name:name,email:email,phone:phone,subject:subject,message:message,date:new Date().toLocaleString('en-IN')});save(a);
-var s=document.getElementById('success');s.style.display='block';s.textContent='Thank you, '+name+'. Your message was saved locally.';
-e.target.reset();document.getElementById('count').textContent='0';render();});
-document.getElementById('clearBtn').onclick=function(){document.getElementById('form').reset();document.getElementById('count').textContent='0';
-['name','email','phone','subject','message'].forEach(function(i){setErr(i,'')});};
-render();
-</script></body></html>
+<script src="script.js"></script>
+</body></html>
